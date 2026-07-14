@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Click the Box Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f6f8;
+    }
+    h1 { margin-top: 30px; }
+    #gameBox {
+      width: 120px;
+      height: 120px;
+      background: #4CAF50;
+      margin: 50px auto;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    #score {
+      font-size: 22px;
+      margin-top: 20px;
+    }
+    #timer {
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 Click the Box Game</h1>
+  <p>Click the green box as many times as you can in 10 seconds!</p>
+
+  <div id="timer">Time Left: 10</div>
+  <div id="gameBox"></div>
+  <div id="score">Score: 0</div>
+
+  <script>
+    let score = 0;
+    let timeLeft = 10;
+    let gameStarted = false;
+
+    const box = document.getElementById("gameBox");
+    const scoreDiv = document.getElementById("score");
+    const timerDiv = document.getElementById("timer");
+
+    box.addEventListener("click", () => {
+      if (!gameStarted) return;
+      score++;
+      scoreDiv.innerText = "Score: " + score;
+    });
+
+    function startGame() {
+      gameStarted = true;
+      score = 0;
+      timeLeft = 10;
+      scoreDiv.innerText = "Score: 0";
+
+      const timer = setInterval(() => {
+        timeLeft--;
+        timerDiv.innerText = "Time Left: " + timeLeft;
+
+        if (timeLeft === 0) {
+          clearInterval(timer);
+          gameStarted = false;
+          alert("Game Over! Your score: " + score);
+          timerDiv.innerText = "Refresh page to play again";
+        }
+      }, 1000);
+    }
+
+    startGame();
+  </script>
+
+</body>
+</html>
